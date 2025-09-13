@@ -27,19 +27,19 @@ public class Main {
                     dice = random.nextInt(1, 7);
                     timer = 1000 * dice;
                     if(i == 1){
-                        System.out.printf("wait, still counting the %dst dice roll\n", i);
+                        System.out.printf("wait, still counting the %dst dice roll:\n", i);
                     } else if (i == 2) {
-                        System.out.printf("wait, still counting the %dnd dice roll\n", i);
+                        System.out.printf("wait, still counting the %dnd dice roll:\n", i);
                     } else if (i == 3) {
-                        System.out.printf("wait, still counting the %drd dice roll\n", i);
+                        System.out.printf("wait, still counting the %drd dice roll:\n", i);
                     }else {
-                        System.out.printf("wait, still counting the %dth dice roll\n", i);
+                        System.out.printf("wait, still counting the %dth dice roll:\n", i);
                     }
                     Thread.sleep(timer);
                     roll(dice);
                     tempTotal += dice;
                 }
-                System.out.println(tempTotal);
+                System.out.println(" Total : " + tempTotal);
                 total += tempTotal;
             }
 
@@ -50,50 +50,55 @@ public class Main {
         scanner.close();
     }
     static void roll(int dice) {
-        switch (dice) {
-            case 1 -> System.out.println("""
+        String[]  diceDraw = {"""
                      *---------*
                      |         |
                      |    ●    |
                      |         |
                      *---------*
-                    """);
-            case 2 -> System.out.println("""
+                     rolled: 1
+                    """,
+                    """
                      *---------*
                      | ●       |
                      |         |
                      |       ● |
                      *---------*
-                    """);
-            case 3 -> System.out.println("""
+                     rolled: 2
+                    """,
+                    """
                      *---------*
                      | ●       |
                      |    ●    |
                      |       ● |
                      *---------*
-                    """);
-            case 4 -> System.out.println("""
+                     rolled: 3
+                    """,
+                    """
                      *---------*
                      | ●     ● |
                      |         |
                      | ●     ● |
                      *---------*
-                    """);
-            case 5 -> System.out.println("""
+                     rolled: 4
+                    """,
+                    """
                      *---------*
                      | ●     ● |
                      |    ●    |
                      | ●     ● |
                      *---------*
-                    """);
-            case 6 -> System.out.println("""
+                     rolled: 5
+                    """,
+                    """
                      *---------*
                      | ●     ● |
                      | ●     ● |
                      | ●     ● |
                      *---------*
-                    """);
+                     rolled: 6
+                    """};
 
-        }
+        System.out.print(diceDraw[dice -1 ]);
     }
 }
