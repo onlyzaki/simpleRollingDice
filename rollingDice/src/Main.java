@@ -25,18 +25,15 @@ public class Main {
             }else{
                 for(int i = 1; i < rolls +1; i++){
                     dice = random.nextInt(1, 7);
-                    timer = 1000 * dice;
-                    if(i == 1){
-                        System.out.printf("wait, still counting the %dst dice roll:\n", i);
-                    } else if (i == 2) {
-                        System.out.printf("wait, still counting the %dnd dice roll:\n", i);
-                    } else if (i == 3) {
-                        System.out.printf("wait, still counting the %drd dice roll:\n", i);
-                    }else {
-                        System.out.printf("wait, still counting the %dth dice roll:\n", i);
+                    timer = 500 * dice;
+                    switch (i){
+                        case 1,11 -> System.out.printf("wait, still counting the %dst dice roll:\n", i);
+                        case 2,12 -> System.out.printf("wait, still counting the %dnd dice roll:\n", i);
+                        case 3,13 -> System.out.printf("wait, still counting the %drd dice roll:\n", i);
+                        default ->   System.out.printf("wait, still counting the %dth dice roll:\n", i);
                     }
                     Thread.sleep(timer);
-                    roll(dice);
+                    System.out.print(DiceArt.getDiceArt(dice));
                     tempTotal += dice;
                 }
                 System.out.println(" Total : " + tempTotal);
@@ -48,57 +45,5 @@ public class Main {
         System.out.println("thank you for trying this app,check other projects by onlyzaki");
 
         scanner.close();
-    }
-    static void roll(int dice) {
-        String[]  diceDraw = {"""
-                     *---------*
-                     |         |
-                     |    ●    |
-                     |         |
-                     *---------*
-                     rolled: 1
-                    """,
-                    """
-                     *---------*
-                     | ●       |
-                     |         |
-                     |       ● |
-                     *---------*
-                     rolled: 2
-                    """,
-                    """
-                     *---------*
-                     | ●       |
-                     |    ●    |
-                     |       ● |
-                     *---------*
-                     rolled: 3
-                    """,
-                    """
-                     *---------*
-                     | ●     ● |
-                     |         |
-                     | ●     ● |
-                     *---------*
-                     rolled: 4
-                    """,
-                    """
-                     *---------*
-                     | ●     ● |
-                     |    ●    |
-                     | ●     ● |
-                     *---------*
-                     rolled: 5
-                    """,
-                    """
-                     *---------*
-                     | ●     ● |
-                     | ●     ● |
-                     | ●     ● |
-                     *---------*
-                     rolled: 6
-                    """};
-
-        System.out.print(diceDraw[dice -1 ]);
     }
 }
